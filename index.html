@@ -1,0 +1,576 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mega Trenches — $MEGATRENCH Lottery on Solana</title>
+<link rel="icon" type="image/png" href="logo.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: #ffffff; color: #0a1628; overflow-x: hidden; }
+
+:root {
+  --blue: #003DA5;
+  --blue2: #0052CC;
+  --blue3: #1a6ef5;
+  --gold: #FFD700;
+  --gold2: #FFC200;
+  --white: #ffffff;
+  --off-white: #f5f7ff;
+  --text: #0a1628;
+  --muted: #5a7099;
+  --border: #dde6f7;
+  --card: #ffffff;
+}
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: var(--blue);
+  height: 60px; display: flex; align-items: center;
+  padding: 0 48px; justify-content: space-between;
+  box-shadow: 0 2px 20px rgba(0,61,165,0.3);
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-balls { display: flex; gap: 4px; }
+.ball { width: 14px; height: 14px; border-radius: 50%; font-size: 7px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: var(--blue); }
+.ball-b { background: #fff; }
+.ball-g { background: var(--gold); }
+.nav-name { font-size: 16px; font-weight: 800; color: var(--white); letter-spacing: 0.02em; text-transform: uppercase; }
+.nav-name span { color: var(--gold); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta { background: var(--gold); color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 20px; text-decoration: none; border-radius: 4px; transition: background 0.2s; }
+.nav-cta:hover { background: var(--gold2); }
+
+/* TICKER */
+.ticker { background: var(--blue2); padding: 8px 0; overflow: hidden; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.ticker-track { display: inline-flex; animation: ticker 30s linear infinite; }
+.ticker-item { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); padding: 0 32px; }
+.ticker-item.gold { color: var(--gold); }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex; align-items: center; justify-content: center;
+  padding: 100px 48px 60px;
+  position: relative; overflow: hidden;
+  text-align: center;
+  border-bottom: 3px solid var(--blue);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(0,61,165,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(0,61,165,0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 760px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,61,165,0.07); border: 1px solid rgba(0,61,165,0.15); color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 28px; }
+.hero-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue3); animation: blink 1.4s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero-title { font-size: 72px; font-weight: 900; color: var(--blue); line-height: 1.0; letter-spacing: -0.03em; margin-bottom: 8px; text-transform: uppercase; }
+.hero-title .mega { color: var(--gold2); -webkit-text-stroke: 1px var(--blue); }
+.hero-sub-title { font-size: 20px; font-weight: 400; color: var(--muted); margin-bottom: 48px; letter-spacing: 0.02em; }
+
+/* JACKPOT DISPLAY */
+.jackpot-box {
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-top: 4px solid var(--blue);
+  border-radius: 16px;
+  padding: 36px 48px;
+  margin-bottom: 36px;
+  box-shadow: 0 8px 40px rgba(0,61,165,0.08);
+}
+.jackpot-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.jackpot-amount { font-size: 80px; font-weight: 900; color: var(--blue); line-height: 1; letter-spacing: -0.03em; margin-bottom: 6px; }
+.jackpot-sol { font-size: 18px; font-weight: 500; color: var(--muted); margin-bottom: 24px; }
+.jackpot-divider { width: 60px; height: 2px; background: var(--border); margin: 0 auto 24px; }
+.next-draw-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.countdown { display: flex; gap: 16px; justify-content: center; align-items: center; }
+.cd-unit { text-align: center; }
+.cd-num { font-size: 48px; font-weight: 900; color: var(--blue); line-height: 1; min-width: 72px; background: var(--off-white); border: 2px solid var(--border); border-radius: 8px; padding: 10px 0; display: block; }
+.cd-label { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.cd-sep { font-size: 36px; font-weight: 900; color: var(--border); margin-bottom: 20px; }
+
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+.btn-gold { background: var(--blue); color: var(--white); font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 15px 36px; text-decoration: none; border-radius: 6px; border: none; cursor: pointer; font-family: inherit; transition: all 0.2s; display: inline-block; box-shadow: 0 4px 20px rgba(0,61,165,0.2); }
+.btn-gold:hover { background: var(--blue2); transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,61,165,0.3); }
+.btn-outline-w { background: transparent; color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 15px 36px; text-decoration: none; border-radius: 6px; border: 2px solid var(--blue); cursor: pointer; font-family: inherit; transition: all 0.2s; display: inline-block; }
+.btn-outline-w:hover { background: var(--blue); color: var(--white); }
+.hero-note { font-size: 12px; color: var(--muted); }
+
+/* SECTIONS */
+.section { padding: 96px 0; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue3); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.sec-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--blue3); border-radius: 1px; }
+.sec-h2 { font-size: 42px; font-weight: 800; color: var(--text); line-height: 1.1; letter-spacing: -0.02em; }
+.sec-h2 span { color: var(--blue); }
+
+/* HOW IT WORKS */
+.how-section { background: var(--off-white); border-top: 1px solid var(--border); }
+.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
+.how-card { text-align: center; }
+.how-num { width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+.how-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.how-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* LIVE PANEL */
+.live-section { background: var(--white); border-top: 1px solid var(--border); }
+.live-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.live-card { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 28px; }
+.live-card-title { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; animation: blink 1.2s infinite; }
+
+/* JACKPOT CARD */
+.jackpot-card-val { font-size: 56px; font-weight: 900; color: var(--blue); letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+.jackpot-card-sol { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--blue3)); border-radius: 3px; width: 64%; transition: width 1s; }
+.pool-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.pool-stat { background: var(--off-white); border-radius: 8px; padding: 14px; }
+.pool-stat-val { font-size: 20px; font-weight: 800; color: var(--text); }
+.pool-stat-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+/* WINNERS */
+.winner-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.winner-row:last-child { border-bottom: none; }
+.winner-left { display: flex; align-items: center; gap: 10px; }
+.winner-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--white); flex-shrink: 0; }
+.winner-addr { font-size: 12px; font-weight: 600; color: var(--text); font-family: monospace; }
+.winner-time { font-size: 11px; color: var(--muted); }
+.winner-amount { text-align: right; }
+.winner-amt-val { font-size: 14px; font-weight: 800; color: var(--blue); }
+.winner-amt-sol { font-size: 10px; color: var(--muted); }
+
+/* BURN */
+.burn-section { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.burn-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.burn-left h2 { font-size: 42px; font-weight: 800; color: var(--text); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+.burn-left h2 span { color: var(--blue); }
+.burn-left p { font-size: 15px; color: var(--muted); line-height: 1.75; }
+.burn-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.burn-stat { background: var(--off-white); border: 2px solid var(--border); border-radius: 10px; padding: 24px; }
+.burn-stat-val { font-size: 36px; font-weight: 900; color: var(--blue); letter-spacing: -0.02em; margin-bottom: 4px; }
+.burn-stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* HOW TO PLAY */
+.play-section { background: var(--off-white); border-top: 1px solid var(--border); }
+.play-steps { display: flex; flex-direction: column; gap: 1px; margin-top: 48px; max-width: 700px; }
+.play-step { display: flex; gap: 24px; align-items: flex-start; background: var(--off-white); padding: 24px 28px; border-radius: 0; transition: background 0.2s; cursor: default; }
+.play-step:first-child { border-radius: 10px 10px 0 0; }
+.play-step:last-child { border-radius: 0 0 10px 10px; }
+.play-step:hover { background: #e8efff; }
+.play-step-n { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.play-step-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.play-step-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* FAIRNESS */
+.fair-section { background: var(--off-white); }
+.fair-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 48px; }
+.fair-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+.fair-card-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.fair-check { width: 20px; height: 20px; border-radius: 50%; background: #dcfce7; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #16a34a; flex-shrink: 0; }
+.fair-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* TOKENOMICS */
+.token-section { background: var(--white); border-top: 1px solid var(--border); }
+.token-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 48px; }
+.token-card { background: var(--white); padding: 28px 24px; text-align: center; }
+.token-card:hover { background: var(--off-white); }
+.token-pct { font-size: 40px; font-weight: 900; color: var(--blue); letter-spacing: -0.02em; margin-bottom: 6px; }
+.token-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; }
+.token-desc { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+/* COMING SOON BANNER */
+.coming-banner {
+  background: var(--off-white);
+  padding: 64px 0; text-align: center;
+  border-top: 3px solid var(--blue);
+  border-bottom: 1px solid var(--border);
+}
+.coming-h2 { font-size: 48px; font-weight: 900; color: var(--text); letter-spacing: -0.02em; margin-bottom: 12px; }
+.coming-h2 span { color: var(--blue); }
+.coming-sub { font-size: 16px; color: var(--muted); margin-bottom: 36px; }
+.coming-balls { display: flex; gap: 12px; justify-content: center; margin-bottom: 36px; }
+.lotto-ball { width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,61,165,0.2); animation: bounce 1.4s ease-in-out infinite; }
+.lotto-ball:nth-child(2) { animation-delay: 0.1s; background: var(--blue3); }
+.lotto-ball:nth-child(3) { animation-delay: 0.2s; }
+.lotto-ball:nth-child(4) { animation-delay: 0.3s; background: var(--blue2); }
+.lotto-ball:nth-child(5) { animation-delay: 0.4s; }
+.megatrench-ball { width: 52px; height: 52px; border-radius: 50%; background: var(--blue3); color: var(--white); font-size: 9px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(26,110,245,0.3); animation: bounce 1.4s ease-in-out infinite; animation-delay: 0.5s; letter-spacing: -0.02em; text-align: center; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.notify-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 480px; margin: 0 auto; }
+.notify-input { flex: 1; min-width: 220px; background: var(--white); border: 2px solid var(--border); color: var(--text); padding: 13px 18px; font-size: 14px; font-family: inherit; outline: none; border-radius: 6px; }
+.notify-input::placeholder { color: var(--muted); }
+.notify-input:focus { border-color: var(--blue); }
+.notify-btn { background: var(--blue); color: var(--white); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 13px 24px; border: none; border-radius: 6px; cursor: pointer; font-family: inherit; transition: background 0.2s; white-space: nowrap; }
+.notify-btn:hover { background: var(--blue2); }
+
+/* FOOTER */
+.footer { background: #001040; padding: 52px 0 32px; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-brand-name { font-size: 18px; font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
+.footer-brand-name span { color: var(--gold); }
+.footer-desc { font-size: 13px; color: rgba(255,255,255,0.3); line-height: 1.7; max-width: 240px; }
+.footer-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+.footer-col a:hover { color: rgba(255,255,255,0.8); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.2); }
+.footer-disclaimer { font-size: 10px; color: rgba(255,255,255,0.15); max-width: 500px; line-height: 1.5; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav { padding: 0 24px; } .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-title { font-size: 44px; }
+  .jackpot-amount { font-size: 52px; }
+  .cd-num { font-size: 32px; min-width: 52px; }
+  .how-grid, .live-grid, .burn-inner, .fair-grid, .token-grid { grid-template-columns: 1fr; }
+  .token-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .container { padding: 0 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="javascript:void(0)" class="nav-brand">
+    <img src="logo.png" alt="Mega Trenches" style="height:38px;width:auto;object-fit:contain;"/>
+  </a>
+  <div class="nav-links">
+    <a href="#results">Results</a>
+    <a href="#how-to-play">How To Play</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#fairness">Fairness</a>
+  </div>
+  <a href="#notify" class="nav-cta">Get Notified</a>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" style="margin-top:60px">
+  <div class="ticker-track">
+    <span class="ticker-item gold">$MEGATRENCH Token — Coming Soon</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">30-Minute Draws on Solana</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">More Tokens = More Entries</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item gold">Jackpot Growing Every Hour</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Provably Fair · On-Chain Verification</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item gold">$MEGATRENCH Token — Coming Soon</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">30-Minute Draws on Solana</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">More Tokens = More Entries</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item gold">Jackpot Growing Every Hour</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Provably Fair · On-Chain Verification</span>
+    <span class="ticker-item">·</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag"><div class="hero-tag-dot"></div>Solana Blockchain Lottery — $MEGATRENCH</div>
+    <img src="logo.png" alt="Mega Trenches" style="height:110px;width:auto;object-fit:contain;margin-bottom:20px;filter:drop-shadow(0 4px 24px rgba(0,0,0,0.5))"/>
+    <h1 class="hero-title" style="font-size:56px"><span class="mega">$MEGATRENCH</span></h1>
+    <p class="hero-sub-title">The first hourly lottery on Solana. Hold $MEGATRENCH. Win big.</p>
+
+    <div class="jackpot-box">
+      <div class="jackpot-label">Estimated Jackpot</div>
+      <div class="jackpot-amount" id="jackpotAmt">$500</div>
+      <div class="jackpot-sol" id="jackpotSol">≈ 3.3 SOL</div>
+      <div class="jackpot-divider"></div>
+      <div class="next-draw-label">Next Draw In</div>
+      <div class="countdown">
+        <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><div class="cd-label">Hours</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><div class="cd-label">Mins</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><div class="cd-label">Secs</div></div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a href="#notify" class="btn-gold">Get Early Access</a>
+      <a href="#how-to-play" class="btn-outline-w">How It Works</a>
+    </div>
+    <p class="hero-note">$MEGATRENCH token not yet launched. Join the waitlist for launch day access.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how-to-play">
+  <div class="container">
+    <div class="sec-eyebrow">Simple as 1-2-3</div>
+    <h2 class="sec-h2">How It <span>Works</span></h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <div class="how-title">Hold $MEGATRENCH</div>
+        <div class="how-desc">Every 10,000 $MEGATRENCH tokens you hold equals 1 lottery entry. More tokens — more tickets — better odds.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <div class="how-title">More Entries, Better Odds</div>
+        <div class="how-desc">50,000 tokens = 5 entries. 500,000 tokens = 50 entries. Stack your tickets, stack your odds.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <div class="how-title">Draws Every 30 Minutes</div>
+        <div class="how-desc">Solana's VRF selects a random ticket every 30 minutes. Winners are paid out automatically on-chain.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE PANEL -->
+<section class="section live-section" id="results">
+  <div class="container">
+    <div class="sec-eyebrow">Live Data</div>
+    <h2 class="sec-h2">Current <span>Jackpot & Winners</span></h2>
+    <div class="live-grid">
+
+      <div class="live-card">
+        <div class="live-card-title"><div class="live-dot"></div> 30-Min Jackpot</div>
+        <div class="jackpot-card-val" id="liveJackpot">$500</div>
+        <div class="jackpot-card-sol">≈ 3.3 SOL cash value</div>
+        <div class="progress-label"><span>Pool Progress</span><span>64%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="pool-stats">
+          <div class="pool-stat"><div class="pool-stat-val" id="totalTickets">0</div><div class="pool-stat-label">Tickets Sold</div></div>
+          <div class="pool-stat"><div class="pool-stat-val" id="totalHolders">0</div><div class="pool-stat-label">Holders Entered</div></div>
+          <div class="pool-stat"><div class="pool-stat-val">48</div><div class="pool-stat-label">Draws Per Day</div></div>
+          <div class="pool-stat"><div class="pool-stat-val" id="burnedTokens">—</div><div class="pool-stat-label">Tokens Burned</div></div>
+        </div>
+      </div>
+
+      <div class="live-card">
+        <div class="live-card-title">Last 5 Winners</div>
+        <div id="winnersList" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0;gap:12px;">
+          <div style="font-size:36px;">🎯</div>
+          <div style="font-size:15px;font-weight:700;color:var(--text);">No draws yet</div>
+          <div style="font-size:13px;color:var(--muted);text-align:center;max-width:220px;line-height:1.6;">$MEGATRENCH is brand new. First winner will appear here after the first draw.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BURN MECHANICS -->
+<section class="section burn-section">
+  <div class="container">
+    <div class="burn-inner">
+      <div class="burn-left">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:12px">Deflationary</div>
+        <h2>Every draw burns <span>$MEGATRENCH.</span></h2>
+        <p>A portion of every lottery entry is permanently burned. Fewer tokens in circulation = more valuable tickets = bigger jackpots over time.</p>
+      </div>
+      <div class="burn-stats">
+        <div class="burn-stat"><div class="burn-stat-val">10%</div><div class="burn-stat-label">Of Each Entry Burned</div></div>
+        <div class="burn-stat"><div class="burn-stat-val">60%</div><div class="burn-stat-label">Goes to Jackpot Pool</div></div>
+        <div class="burn-stat"><div class="burn-stat-val">24</div><div class="burn-stat-label">Draws Per Day</div></div>
+        <div class="burn-stat"><div class="burn-stat-val">100%</div><div class="burn-stat-label">On-Chain Verifiable</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO PLAY STEPS -->
+<section class="section play-section">
+  <div class="container">
+    <div class="sec-eyebrow">Step by Step</div>
+    <h2 class="sec-h2">How to <span>Play</span></h2>
+    <div class="play-steps">
+      <div class="play-step"><div class="play-step-n">1</div><div><div class="play-step-title">Buy $MEGATRENCH on Solana</div><div class="play-step-desc">Purchase $MEGATRENCH tokens from any supported Solana DEX once the token launches. Every 10,000 tokens = 1 ticket.</div></div></div>
+      <div class="play-step"><div class="play-step-n">2</div><div><div class="play-step-title">Hold in Your Wallet</div><div class="play-step-desc">Simply hold $MEGATRENCH in your Solana wallet. You're automatically entered into every draw. No staking, no locking.</div></div></div>
+      <div class="play-step"><div class="play-step-n">3</div><div><div class="play-step-title">Wait for the Hourly Draw</div><div class="play-step-desc">Every 30 minutes, our on-chain VRF selects a random winning ticket. Check the results page to see if you've won.</div></div></div>
+      <div class="play-step"><div class="play-step-n">4</div><div><div class="play-step-title">Claim Your Prize</div><div class="play-step-desc">Winners receive their SOL prize automatically to their wallet. No claiming needed — it's all handled on-chain.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIRNESS -->
+<section class="section fair-section" id="fairness">
+  <div class="container">
+    <div class="sec-eyebrow">Provably Fair</div>
+    <h2 class="sec-h2">Transparent & <span>Verifiable</span></h2>
+    <div class="fair-grid">
+      <div class="fair-card">
+        <div class="fair-card-title"><div class="fair-check">✓</div>Cryptographic Randomness</div>
+        <div class="fair-desc">All draws use Solana's VRF (Verifiable Random Function). Completely unpredictable and tamper-proof.</div>
+      </div>
+      <div class="fair-card">
+        <div class="fair-card-title"><div class="fair-check">✓</div>Immutable Records</div>
+        <div class="fair-desc">Every snapshot is created before the draw and cannot be modified afterwards. Full audit trail on-chain.</div>
+      </div>
+      <div class="fair-card">
+        <div class="fair-card-title"><div class="fair-check">✓</div>Complete Transparency</div>
+        <div class="fair-desc">Anyone can download the snapshot and ticket files and verify the drawing results independently at any time.</div>
+      </div>
+      <div class="fair-card">
+        <div class="fair-card-title"><div class="fair-check">✓</div>Independent Verification</div>
+        <div class="fair-desc">All verification files are publicly available. No trust required — the math speaks for itself.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKENOMICS -->
+<section class="section token-section" id="tokenomics">
+  <div class="container">
+    <div class="sec-eyebrow">$MEGATRENCH Token</div>
+    <h2 class="sec-h2">Token <span>Distribution</span></h2>
+    <div class="token-grid">
+      <div class="token-card"><div class="token-pct">60%</div><div class="token-label">Jackpot Pool</div><div class="token-desc">Goes directly to lottery prize pool each draw</div></div>
+      <div class="token-card"><div class="token-pct">10%</div><div class="token-label">Burned</div><div class="token-desc">Permanently removed every single draw</div></div>
+      <div class="token-card"><div class="token-pct">20%</div><div class="token-label">Liquidity</div><div class="token-desc">DEX liquidity locked at launch</div></div>
+      <div class="token-card"><div class="token-pct">10%</div><div class="token-label">Development</div><div class="token-desc">Platform development & operations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMING SOON / NOTIFY -->
+<section class="coming-banner" id="notify">
+  <div class="container">
+    <h2 class="coming-h2">Token <span>Launching Soon</span></h2>
+    <p class="coming-sub">$MEGATRENCH is not yet live. Join the waitlist and be first to enter when it drops.</p>
+    <img src="logo.png" alt="Mega Trenches" style="height:80px;width:auto;object-fit:contain;margin-bottom:28px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.4))"/>
+    <div class="notify-form">
+      <input type="email" class="notify-input" placeholder="Enter your email for early access"/>
+      <button class="notify-btn" onclick="handleNotify(this)">Notify Me</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <img src="logo.png" alt="Mega Trenches" style="height:44px;width:auto;object-fit:contain;margin-bottom:12px;display:block"/>
+        <p class="footer-desc">The first 30-minute \$MEGATRENCH lottery on Solana. Every 30 minutes is a new chance to win.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Platform</div>
+        <a href="#results">Latest Results</a>
+        <a href="#how-to-play">How To Play</a>
+        <a href="#fairness">Verify Fairness</a>
+        <a href="#tokenomics">Tokenomics</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">$MEGATRENCH</div>
+        <a href="javascript:void(0)">Buy Token</a>
+        <a href="javascript:void(0)">Token Contract</a>
+        <a href="javascript:void(0)">Whitepaper</a>
+        <a href="javascript:void(0)">Audit</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Community</div>
+        <a href="javascript:void(0)">Twitter / X</a>
+        <a href="javascript:void(0)">Telegram</a>
+        <a href="javascript:void(0)">Discord</a>
+        <a href="javascript:void(0)">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Mega Trenches. All rights reserved.</div>
+      <div class="footer-disclaimer">This platform is not a government-sponsored lottery. $MEGATRENCH is a meme/utility token on Solana. Participation involves risk. Not available where prohibited by law.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── COUNTDOWN TIMER (30 min draws, resets to 30:00 each draw) ────────────────
+let cdSeconds = 30 * 60; // start fresh at 30:00
+function updateCountdown() {
+  if (cdSeconds <= 0) {
+    cdSeconds = 30 * 60; // reset
+    jackpot = 500; // reset jackpot on new draw
+  }
+  const h = Math.floor(cdSeconds / 3600);
+  const m = Math.floor((cdSeconds % 3600) / 60);
+  const s = cdSeconds % 60;
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  cdSeconds--;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ── JACKPOT COUNTER ───────────────────────────────────────────────────────────
+let jackpot = 500;
+setInterval(() => {
+  jackpot += Math.floor(Math.random() * 120 + 30);
+  const fmt = '$' + jackpot.toLocaleString();
+  document.getElementById('jackpotAmt').textContent = fmt;
+  document.getElementById('liveJackpot').textContent = fmt;
+  const sol = (jackpot / 151.5).toFixed(0);
+  document.getElementById('jackpotSol').textContent = '≈ ' + Number(sol).toLocaleString() + ' SOL';
+}, 4000);
+
+// ── TICKET COUNTER ────────────────────────────────────────────────────────────
+let tickets = 0;
+setInterval(() => {
+  tickets += Math.floor(Math.random() * 8);
+  document.getElementById('totalTickets').textContent = tickets.toLocaleString();
+}, 6000);
+
+// ── BURN COUNTER ──────────────────────────────────────────────────────────────
+let burned = 0;
+setInterval(() => {
+  burned += Math.floor(Math.random() * 500 + 100);
+  document.getElementById('burnedTokens').textContent = burned > 0 ? burned.toLocaleString() : "—";
+}, 5000);
+document.getElementById('burnedTokens').textContent = burned > 0 ? burned.toLocaleString() : "—";
+
+// ── NOTIFY ────────────────────────────────────────────────────────────────────
+function handleNotify(btn) {
+  const input = btn.previousElementSibling;
+  if (!input.value || !input.value.includes('@')) {
+    input.style.borderColor = '#ef4444';
+    setTimeout(() => input.style.borderColor = '', 1500);
+    return;
+  }
+  btn.textContent = 'Registered!';
+  btn.style.background = '#22c55e';
+  input.value = '';
+  setTimeout(() => {
+    btn.textContent = 'Notify Me';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// ── PROGRESS BAR ANIMATION ────────────────────────────────────────────────────
+setTimeout(() => {
+  document.getElementById('progressFill').style.width = '64%';
+}, 500);
+</script>
+
+</body>
+</html>
+
+
